@@ -1,4 +1,6 @@
-package PACKAGE_NAME;
+import java.util.ArrayList;
 
-public class Drink {
+public class Drink implements MenuItem{
+
+    private ArrayList<Topping> toppings;
 }

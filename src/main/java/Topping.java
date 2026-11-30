@@ -1,4 +1,2 @@
-package PACKAGE_NAME;
-
-public class Topping {
+public abstract class Topping {
 }

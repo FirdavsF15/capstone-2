@@ -1,4 +1,3 @@
-package PACKAGE_NAME;
+public interface MenuItem{
 
-public interface MenuItem {
 }

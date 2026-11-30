@@ -1,4 +1,4 @@
-package PACKAGE_NAME;
+public class Taco implements MenuItem{
 
-public class Taco {
+
 }
