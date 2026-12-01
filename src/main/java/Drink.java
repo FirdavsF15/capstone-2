@@ -2,7 +2,8 @@ import java.util.ArrayList;
 
 public class Drink implements MenuItem{
 
-    private ArrayList<Topping> toppings;
+    private DrinkSize size;
+    private String flavor;
 
     @Override
     public double calculatePrice() {
