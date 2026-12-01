@@ -5,6 +5,10 @@ public class Order {
     private ArrayList<MenuItem> items;
 
     public Order(ArrayList<MenuItem> items) {
-        this.items = items;
+        this.items = new ArrayList<MenuItem>();
+    }
+
+    public void add(MenuItem item){
+        items.add(item);
     }
 }
