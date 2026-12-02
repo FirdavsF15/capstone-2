@@ -42,6 +42,12 @@ public class Order {
 
     }
 
+    public void addChipsNSalsa(){
+        ChipsNSalsa chips = new ChipsNSalsa("PICO");
+
+        this.items.add(chips);
+    }
+
     public double calculateTotal(){
         double total = 0;
 
@@ -49,7 +55,12 @@ public class Order {
             if(m instanceof Drink drink){
                 total+= drink.calculatePrice();
             }
+            if(m instanceof ChipsNSalsa chips){
+                total+= chips.calculatePrice();
+            }
         }
+
+
 
 
         return total;

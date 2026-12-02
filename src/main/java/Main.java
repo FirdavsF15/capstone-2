@@ -78,7 +78,7 @@ public class Main {
                     order.addDrink();
                     break;
                 }case 3 ->{
-                    System.out.println("Added Chips and Salsa");
+                    order.addChipsNSalsa();
                     break;
                 }case 4 ->{
                     System.out.println(order.calculateTotal());
