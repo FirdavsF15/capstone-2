@@ -81,7 +81,9 @@ public class Main {
                     order.addChipsNSalsa();
                     break;
                 }case 4 ->{
-                    System.out.println(order.calculateTotal());
+                    System.out.printf(""" 
+                            ORDER TOTAL IS: $%.2f
+                            """, order.calculateTotal());
                     break;
                 }case 0->{
                     orderExit = true;
