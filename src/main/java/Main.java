@@ -81,7 +81,7 @@ public class Main {
                     System.out.println("Added Chips and Salsa");
                     break;
                 }case 4 ->{
-                    System.out.println("moved to checkout screen");
+                    System.out.println(order.calculateTotal());
                     break;
                 }case 0->{
                     orderExit = true;
@@ -90,6 +90,8 @@ public class Main {
             }
         }
     }
+
+
 
 
 }
