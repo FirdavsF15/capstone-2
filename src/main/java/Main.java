@@ -49,6 +49,8 @@ public class Main {
         boolean orderExit = false;
         System.out.println();
 
+        Order order = new Order();
+
 
         while(!orderExit){
 
@@ -73,7 +75,7 @@ public class Main {
                     System.out.println("Added taco");
                     break;
                 }case 2 ->{
-                    System.out.println("Added drink");
+                    order.addDrink();
                     break;
                 }case 3 ->{
                     System.out.println("Added Chips and Salsa");
@@ -88,4 +90,6 @@ public class Main {
             }
         }
     }
+
+
 }
