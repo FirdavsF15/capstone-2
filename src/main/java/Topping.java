@@ -1,2 +1,4 @@
-public abstract class Topping {
+public abstract interface Topping {
+
+    public double calculateExtraCost();
 }
