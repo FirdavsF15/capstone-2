@@ -13,7 +13,7 @@ public class ChipsNSalsa implements MenuItem{
     }
 
     @Override
-    public String displayDetails() {
-        return "";
+    public StringBuilder displayDetails() {
+        return null;
     }
 }

@@ -33,7 +33,7 @@ public class Drink implements MenuItem{
     }
 
     @Override
-    public String displayDetails() {
-        return "";
+    public StringBuilder displayDetails() {
+        return null;
     }
 }

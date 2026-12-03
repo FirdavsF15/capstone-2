@@ -2,5 +2,5 @@ public interface MenuItem{
 
     public double calculatePrice();
 
-    public String displayDetails();
+    public StringBuilder displayDetails();
 }

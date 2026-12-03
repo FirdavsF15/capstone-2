@@ -88,8 +88,15 @@ public class Taco implements MenuItem{
     }
 
     @Override
-    public String displayDetails() {
+    public StringBuilder displayDetails() {
+            StringBuilder details = null;
 
-        return "";
+            for(Topping t: toppings){
+
+            }
+
+
+            return details;
+
     }
 }
