@@ -1,3 +1,5 @@
+import enums.DrinkSize;
+
 import java.util.ArrayList;
 import java.util.Scanner;
 
