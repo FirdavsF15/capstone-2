@@ -92,6 +92,10 @@ public class Taco implements MenuItem{
             StringBuilder details = null;
 
             for(Topping t: toppings){
+                if(t instanceof Regular){
+                    Regular top = (Regular) t;
+                    details.append(top.getName().name());
+                }
 
             }
 
