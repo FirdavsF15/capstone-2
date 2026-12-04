@@ -77,7 +77,8 @@ public class Order {
             case 3->{newTaco.setMeal(MealType.BURRITO);}
         }
 
-        newTaco.addTopping();
+        newTaco.addRegularTopping();
+        newTaco.addMeat();
 
 
 

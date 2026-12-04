@@ -1,4 +1,5 @@
 import enums.MealType;
+import enums.MeatType;
 import enums.RegularTopping;
 import enums.ShellType;
 
@@ -51,17 +52,83 @@ public class Taco implements MenuItem{
         this.shell = shell;
     }
 
-    public void addTopping(){
+    public void addMeat(){
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Look at the menu, what meats do you want");
+        boolean noMore = false;
+
+        while(!noMore){
+            System.out.println("Enter number option for meat(or 0 to stop adding): ");
+            int meatOption = Integer.parseInt(scanner.nextLine());
+
+            switch(meatOption){
+
+                case 1 -> {
+                    Meat newMeat = new Meat(MeatType.CARNE_ASADA);
+                    System.out.println("Do you want extra Carne Asada? Enter (Y/N)");
+                    String extra = scanner.nextLine();
+                    newMeat.setExtra(extra.equals("Y"));
+                    this.toppings.add(newMeat);
+                }
+                case 2 -> {
+                    Meat newMeat = new Meat(MeatType.AL_PASTOR);
+                    System.out.println("Do you want extra Al Pastor? Enter (Y/N)");
+                    String extra = scanner.nextLine();
+                    newMeat.setExtra(extra.equals("Y"));
+                    this.toppings.add(newMeat);
+                }
+                case 3 -> {
+                    Meat newMeat = new Meat(MeatType.CARNITAS);
+                    System.out.println("Do you want extra Carnitas? Enter (Y/N)");
+                    String extra = scanner.nextLine();
+                    newMeat.setExtra(extra.equals("Y"));
+                    this.toppings.add(newMeat);
+                }
+                case 4 -> {
+                    Meat newMeat = new Meat(MeatType.POLLO);
+                    System.out.println("Do you want extra Pollo? Enter (Y/N)");
+                    String extra = scanner.nextLine();
+                    newMeat.setExtra(extra.equals("Y"));
+                    this.toppings.add(newMeat);
+                }
+                case 5 -> {
+                    Meat newMeat = new Meat(MeatType.CHORIZO);
+                    System.out.println("Do you want extra Chorizo? Enter (Y/N)");
+                    String extra = scanner.nextLine();
+                    newMeat.setExtra(extra.equals("Y"));
+                    this.toppings.add(newMeat);
+                }
+                case 6 -> {
+                    Meat newMeat = new Meat(MeatType.PESCADO);
+                    System.out.println("Do you want extra Pescado? Enter (Y/N)");
+                    String extra = scanner.nextLine();
+                    newMeat.setExtra(extra.equals("Y"));
+                    this.toppings.add(newMeat);
+                }
+                case 0->{
+                    noMore = true;
+                }
+                default->{
+                    System.out.println("Enter a valid option pleaaaseeee");
+                }
+
+
+
+
+            }
+        }
+    }
+    public void addRegularTopping(){
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("""
                 Which regular toppings do you want big bro
-                    Enter 0 to stop adding
                 """);
         boolean noMore = false;
         while(!noMore){
             System.out.print("""
-                    Choose one from the menu: 
+                    Enter a number option from the menu(Enter 0 to stop adding): 
                     """);
 
             int regToppingOption = Integer.parseInt(scanner.nextLine());
@@ -121,6 +188,10 @@ public class Taco implements MenuItem{
                 if(t instanceof Regular){
                     Regular top = (Regular) t;
                     details.append(top.getName().name());
+                }
+                if(t instanceof Meat){
+                    Meat meat = (Meat) t;
+                    details.append(meat.getMeat().name());
                 }
 
             }
