@@ -150,7 +150,6 @@ public class Taco implements MenuItem{
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
-                    break;
                 }
                 case 2 -> {
                     Cheese newCheese = new Cheese(CheeseType.OAXACA);
@@ -159,7 +158,6 @@ public class Taco implements MenuItem{
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
-                    break;
                 }
                 case 3 -> {
                     Cheese newCheese = new Cheese(CheeseType.COTIJA);
@@ -168,7 +166,6 @@ public class Taco implements MenuItem{
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
-                    break;
                 }
                 case 4 -> {
                     Cheese newCheese = new Cheese(CheeseType.CHEDDAR);
@@ -177,7 +174,6 @@ public class Taco implements MenuItem{
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
-                    break;
                 }
                 case 0 -> {
                     noMore = true;

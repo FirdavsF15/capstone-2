@@ -35,11 +35,9 @@ public class Main {
             switch(option){
                 case 1 ->{
                     createOrder();
-                    break;
                 }
                 case 0->{
                     homeExit = true;
-                    break;
                 }
             }
         }
@@ -74,13 +72,10 @@ public class Main {
             switch(option){
                 case 1 ->{
                     order.addTaco();
-                    break;
                 }case 2 ->{
                     order.addDrink();
-                    break;
                 }case 3 ->{
                     order.addChipsNSalsa();
-                    break;
                 }case 4 ->{
                     if(order.getItems().isEmpty()){
                         System.out.println("Add at least a drink or chips to your tacoless order. Don't waste my time or resources!");
@@ -88,10 +83,8 @@ public class Main {
                     }
                     checkoutScreen(order);
                     orderExit = true;
-                    break;
                 }case 0->{
                     orderExit = true;
-                    break;
                 }
             }
         }
