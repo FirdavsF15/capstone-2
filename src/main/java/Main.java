@@ -91,11 +91,6 @@ public class Main {
 
     public static boolean checkoutScreen(Order order){
         System.out.println(order.displayOrder());
-        System.out.printf(""" 
-                            
-                            ORDER TOTAL IS: $%.2f
-                            
-                            """, order.calculateTotal());
 
             int checkoutOption = readOption("""
                 \nDo you want to:

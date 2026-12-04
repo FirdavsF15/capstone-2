@@ -22,6 +22,8 @@ public class Cheese implements Topping{
     @Override
     public double calculateExtraCost(MealType mealType) {
         double cost=0;
+
+        //this method takes in the size of the meal the cheese topping is in and changes the price accordingly
         switch(mealType){
             case SINGLE ->{
                 cost = .75;

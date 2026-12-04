@@ -5,10 +5,6 @@ public class Drink implements MenuItem{
     private DrinkSize size;
     private String flavor;
 
-    public DrinkSize getSize() {
-        return size;
-    }
-
     public void setSize(DrinkSize size) {
         this.size = size;
     }

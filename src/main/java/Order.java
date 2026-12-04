@@ -166,13 +166,16 @@ public class Order {
         StringBuilder orderDetails = new StringBuilder();
 
         orderDetails.append("""
-                ________________________
-                |        ORDER         |
-                ________________________""");
+                _______________________________________
+                |               ORDER                 |
+                _______________________________________""");
 
         for(MenuItem m:items){
             orderDetails.append('\n').append(m.displayDetails());
         }
+        orderDetails.append("\n\n_______________________________________");
+        orderDetails.append("\n|ORDER TOTAL: \t\t $").append(this.calculateTotal());
+        orderDetails.append("\n_______________________________________");
 
         return orderDetails;
 

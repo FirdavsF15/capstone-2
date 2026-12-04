@@ -19,7 +19,7 @@ Features include:
 ## Instructions to run code
 - **1. Prerequisites:** running on JDK ms-17
 - **2. Clone the repository:** Easiest way is to click the green Code button,open with github desktop, and open using IntelliJ, open src/main/java/Main.java
-- **3. Project is now open in IntelliJ:** The receipts folder containing all future order receipts is included when you clone the repo
+- **3. Project is now open in IntelliJ:** Receipts are saved to src/main/receipts/, which is created automatically when you clone and already has an example receipt.
 - **4. Running the application:** Main.java contains the `main` method to run
 - **5. Starting page of POS application:** when you run the code you should see a big HOME page and the option to get right into making an order or exiting the application
 

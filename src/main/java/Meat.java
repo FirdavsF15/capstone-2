@@ -11,10 +11,6 @@ public class Meat implements Topping{
         this.meat = meat;
     }
 
-    public boolean isExtra() {
-        return extra;
-    }
-
     public void setExtra(boolean extra) {
         this.extra = extra;
     }
@@ -23,13 +19,11 @@ public class Meat implements Topping{
         return meat;
     }
 
-    public void setMeat(MeatType meat) {
-        this.meat = meat;
-    }
-
     @Override
     public double calculateExtraCost(MealType mealType) {
         double cost=0;
+
+        //this method takes in the size of the meal the meat topping is in and changes the price accordingly
         switch(mealType){
             case SINGLE ->{
                 cost = 1.00;
