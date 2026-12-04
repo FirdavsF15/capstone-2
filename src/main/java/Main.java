@@ -1,3 +1,7 @@
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class Main {
@@ -17,17 +21,16 @@ public class Main {
 
         while(!homeExit){
 
-            System.out.print("""
+            System.out.println("""
                 _____________________________
                 _____   HOME SCREEN   _______
                 _____________________________
                 
                 1) NEW ORDER
                 0) EXIT APP
-                
-                ENTER AN OPTION:""");
+                """);
 
-            int option = Integer.parseInt(scanner.nextLine());
+            int option = readOption("ENTER AN OPTION:");
 
             switch(option){
                 case 1 ->{
@@ -54,7 +57,7 @@ public class Main {
 
             System.out.print("""
                 _____________________________
-                _____   ORDER SCREEN   _______
+                _____   ORDER SCREEN   ______
                 _____________________________
                \s
                 1) ADD TACO
@@ -79,12 +82,7 @@ public class Main {
                     order.addChipsNSalsa();
                     break;
                 }case 4 ->{
-                    order.displayOrder();
-                    System.out.printf(""" 
-                            
-                            ORDER TOTAL IS: $%.2f
-                            
-                            """, order.calculateTotal());
+                    checkoutScreen(order);
                     orderExit = true;
                     break;
                 }case 0->{
@@ -93,6 +91,69 @@ public class Main {
                 }
             }
         }
+    }
+
+    public static boolean checkoutScreen(Order order){
+        System.out.println(order.displayOrder());
+        System.out.printf(""" 
+                            
+                            ORDER TOTAL IS: $%.2f
+                            
+                            """, order.calculateTotal());
+
+            int checkoutOption = readOption("""
+                \nDo you want to:
+                1) Confirm order
+                2) Cancel order
+                
+                Enter an option:""");
+            switch (checkoutOption) {
+                case 1 -> {
+                    createReceipt(order);
+                    return false;
+                }
+                case 2 -> {
+                    return true;
+                }
+                default->{
+                    System.out.print("INVALID INPUT! Enter a valid option:");
+                }
+            }
+
+        return false;
+    }
+
+    public static void createReceipt(Order order){
+        String fileName = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))+".txt";
+
+        try{
+            FileWriter fileWriter = new FileWriter("src/main/receipts/"+fileName);
+            BufferedWriter bufWriter = new BufferedWriter(fileWriter);
+
+            String receipt = order.displayOrder().toString();
+            bufWriter.write(receipt);
+            bufWriter.close();
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+    }
+
+    public static int readOption(String msg){
+
+        while(true){
+            System.out.print(msg);
+            String optionInput = scanner.nextLine();
+
+            try {
+                int optionAsInt = Integer.parseInt(optionInput);
+                return optionAsInt;
+            }catch(NumberFormatException e){
+                System.out.println("That wasnt a valid option! Input a number!");
+            }
+
+        }
+
     }
 
 

@@ -33,6 +33,7 @@ public class Taco implements MenuItem{
         this.queso = queso;
     }
 
+    //important method that is called every time a decision about the taco is made to update the total price of the taco
     public void addPrice(double cost) {
         this.price+= cost;
     }
@@ -61,24 +62,28 @@ public class Taco implements MenuItem{
         System.out.println("Look at the menu, what meats do you want");
         boolean noMore = false;
 
+        //while loop so we let the user choose how many meats they want to add
         while(!noMore){
-            System.out.println("Enter number option for meat(or 0 to stop adding): ");
-            int meatOption = Integer.parseInt(scanner.nextLine());
+            int meatOption = Main.readOption("Enter number option for meat(or 0 to stop adding): ");
 
             switch(meatOption){
 
                 case 1 -> {
+                    //create a newMeat, don't add it to the taco yet
                     Meat newMeat = new Meat(MeatType.CARNE_ASADA);
+                    //ask if they want extra of that meat
                     System.out.println("Do you want extra Carne Asada? Enter (Y/N)");
-                    String extra = scanner.nextLine();
+                    String extra = scanner.nextLine().toUpperCase();
+                    //if they want extra, use a setter
                     newMeat.setExtra(extra.equals("Y"));
+                    //now we can add this meat to the toppings list and update the price since it is a premium topping
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
                 }
                 case 2 -> {
                     Meat newMeat = new Meat(MeatType.AL_PASTOR);
                     System.out.println("Do you want extra Al Pastor? Enter (Y/N)");
-                    String extra = scanner.nextLine();
+                    String extra = scanner.nextLine().toUpperCase();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
@@ -86,7 +91,7 @@ public class Taco implements MenuItem{
                 case 3 -> {
                     Meat newMeat = new Meat(MeatType.CARNITAS);
                     System.out.println("Do you want extra Carnitas? Enter (Y/N)");
-                    String extra = scanner.nextLine();
+                    String extra = scanner.nextLine().toUpperCase();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
@@ -94,7 +99,7 @@ public class Taco implements MenuItem{
                 case 4 -> {
                     Meat newMeat = new Meat(MeatType.POLLO);
                     System.out.println("Do you want extra Pollo? Enter (Y/N)");
-                    String extra = scanner.nextLine();
+                    String extra = scanner.nextLine().toUpperCase();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
@@ -102,7 +107,7 @@ public class Taco implements MenuItem{
                 case 5 -> {
                     Meat newMeat = new Meat(MeatType.CHORIZO);
                     System.out.println("Do you want extra Chorizo? Enter (Y/N)");
-                    String extra = scanner.nextLine();
+                    String extra = scanner.nextLine().toUpperCase();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
@@ -110,7 +115,7 @@ public class Taco implements MenuItem{
                 case 6 -> {
                     Meat newMeat = new Meat(MeatType.PESCADO);
                     System.out.println("Do you want extra Pescado? Enter (Y/N)");
-                    String extra = scanner.nextLine();
+                    String extra = scanner.nextLine().toUpperCase();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
@@ -119,30 +124,31 @@ public class Taco implements MenuItem{
                     noMore = true;
                 }
                 default->{
-                    System.out.println("Enter a valid option pleaaaseeee");
+                    System.out.println("Enter a valid option please");
                 }
 
             }
         }
     }
 
+    //follows the exact same concept as addMeat but for cheese
     public void addCheese(MealType mealType) {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println();
-        System.out.println("Look at the menu, what cheeses do you want");
+        System.out.println("Look at the menu, what cheeses would you like");
         boolean noMore = false;
 
         while (!noMore) {
-            System.out.println("Enter number option for cheese (or 0 to stop adding): ");
-            int cheeseOption = Integer.parseInt(scanner.nextLine());
+
+            int cheeseOption = Main.readOption("Enter number option for cheese (or 0 to stop adding): ");
 
             switch (cheeseOption) {
 
                 case 1 -> {
                     Cheese newCheese = new Cheese(CheeseType.QUESO_FRESCO);
                     System.out.println("Do you want extra Queso Fresco? Enter (Y/N)");
-                    String extra = scanner.nextLine();
+                    String extra = scanner.nextLine().toUpperCase();
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
@@ -151,7 +157,7 @@ public class Taco implements MenuItem{
                 case 2 -> {
                     Cheese newCheese = new Cheese(CheeseType.OAXACA);
                     System.out.println("Do you want extra Oaxaca? Enter (Y/N)");
-                    String extra = scanner.nextLine();
+                    String extra = scanner.nextLine().toUpperCase();
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
@@ -160,7 +166,7 @@ public class Taco implements MenuItem{
                 case 3 -> {
                     Cheese newCheese = new Cheese(CheeseType.COTIJA);
                     System.out.println("Do you want extra Cotija? Enter (Y/N)");
-                    String extra = scanner.nextLine();
+                    String extra = scanner.nextLine().toUpperCase();
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
@@ -169,7 +175,7 @@ public class Taco implements MenuItem{
                 case 4 -> {
                     Cheese newCheese = new Cheese(CheeseType.CHEDDAR);
                     System.out.println("Do you want extra Cheddar? Enter (Y/N)");
-                    String extra = scanner.nextLine();
+                    String extra = scanner.nextLine().toUpperCase();
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
@@ -179,7 +185,7 @@ public class Taco implements MenuItem{
                     noMore = true;
                 }
                 default -> {
-                    System.out.println("Enter a valid option pleaaaseeee");
+                    System.out.println("Enter a valid option please");
                 }
             }
         }
@@ -190,15 +196,12 @@ public class Taco implements MenuItem{
 
         System.out.print("""
                 \n
-                Which regular toppings do you want big bro
+                Which regular toppings would you like to add
                 """);
         boolean noMore = false;
         while(!noMore){
-            System.out.print("""
-                    Enter a number option from the menu(Enter 0 to stop adding): 
-                    """);
 
-            int regToppingOption = Integer.parseInt(scanner.nextLine());
+            int regToppingOption = Main.readOption("Enter a number option from the menu(Enter 0 to stop adding):");
 
             switch(regToppingOption){
                 case 1->{
@@ -232,7 +235,7 @@ public class Taco implements MenuItem{
                     noMore=true;
                 }
                 default->{
-                    System.out.println("Pick a valid option using the correct number dummy");
+                    System.out.println("Pick a valid option using the correct numbe please.");
                 }
 
             }
@@ -244,14 +247,11 @@ public class Taco implements MenuItem{
 
         System.out.println("""
                 
-                Which sauces do you want""");
+                Which sauces would you like""");
         boolean noMore = false;
         while(!noMore){
-            System.out.print("""
-                    Enter a number option from the menu(Enter 0 to stop adding): 
-                    """);
 
-            int sauceOption = Integer.parseInt(scanner.nextLine());
+            int sauceOption = Main.readOption("Enter a number option from the menu(Enter 0 to stop adding):");
 
             switch(sauceOption){
                 case 1->{
@@ -273,7 +273,7 @@ public class Taco implements MenuItem{
                     noMore=true;
                 }
                 default->{
-                    System.out.println("Pick a valid option using the correct number dummy");
+                    System.out.println("Pick a valid option using the correct number please.");
                 }
 
             }
@@ -289,11 +289,8 @@ public class Taco implements MenuItem{
                 Which sides do you want""");
         boolean noMore = false;
         while(!noMore){
-            System.out.print("""
-                    Enter a number option from the menu(Enter 0 to stop adding): 
-                    """);
 
-            int sideOption = Integer.parseInt(scanner.nextLine());
+            int sideOption = Main.readOption("Enter a number option from the menu(Enter 0 to stop adding):");
 
             switch(sideOption){
                 case 1->{
@@ -306,7 +303,7 @@ public class Taco implements MenuItem{
                     noMore=true;
                 }
                 default->{
-                    System.out.println("Pick a valid option using the correct number dummy");
+                    System.out.println("Pick a valid option using the correct number please");
                 }
 
             }
@@ -325,6 +322,8 @@ public class Taco implements MenuItem{
 
             details.append("\n|\t").append(this.getMeal().name()).append(" " + this.getShell().name() + " taco");
 
+            //go through all the toppings per taco and get their enums, use .name() to make it a string and append to a StringBuilder
+            //for a full list of taco details that is returned so it can be stored or printed later on
             for(Topping t: toppings){
                 if(t instanceof Meat){
                     Meat meat = (Meat) t;

@@ -18,29 +18,48 @@ Features include:
 
 ## Instructions to run code
 - **1. Prerequisites:** running on JDK ms-17
-- **2. Clone the repository:** Easiest way is to click the green Code button,open with github desktop, and open using IntelliJ, open src ->main->java->com.pluralsight->Main.java
+- **2. Clone the repository:** Easiest way is to click the green Code button,open with github desktop, and open using IntelliJ, open src/main/java/Main.java
 - **3. Project is now open in IntelliJ:** The receipts folder containing all future order receipts is included when you clone the repo
 - **4. Running the application:** Main.java contains the `main` method to run
 - **5. Starting page of POS application:** when you run the code you should see a big HOME page and the option to get right into making an order or exiting the application
 
 
+
+
+![firstuml.png](initialuml.png)
+![finaluml.png](finaluml.png)
+
+I was just staring at the first uml design for the entire first day trying to get all the methods I will need for the whole project on there
+but, I realized that I had a good enough base that leads me towards the right path. So, I just started coding and 
+I ended up adding a lot of new methods, fields, and modifying methods I already had by adding a parameter.
+
+I was contemplating if setting up this whole class design nad having this many classes and interfaces was really worth  it but when I
+was wrapping up and had to display the details and total order cost I realized how simple the method I had in the Order class was
 ```java 
+public double calculateTotal(){
+        double total = 0;
+        for(MenuItem m: items){
+            total+=m.calculatePrice();
+        }
+        return total;
+    }
+
+```
+
+Here is my addCheese function before:
+
+```java
+
 
 
 ```
 
+and here it is after simplification
 
-![firstuml.png](initialuml.png)
 
 
-This method is going to print all transactions in transactions.csv from the previous month.
-It follows a similar format to the other display methods, however because we are looking for the previous month there is now a special edge case.
-If the current date's month is January, we can't simply do date.getMonthValue()-1 because that would be 0.
-The correct answer is December so we have to use if statements to check if we are at January and plan accordingly.
 
-> At first, I was using fileReader in all display methods I had written so far to read each line from the transactions.csv and check values or print those Strings.
-> Dave let me know in a meeting that having a Transaction class, an arrayList of Transaction objects and helper methods could make the code a lot simpler.
-> Now to look through all transactions, I am using a for each loop to go through an arrayList of Transaction objects.
+> 
 
 
 

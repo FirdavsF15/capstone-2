@@ -9,13 +9,16 @@ public class Order {
 
     private ArrayList<MenuItem> items;
 
+    //constructor just creates empty array list of menuItems
     public Order() {
         this.items = new ArrayList<MenuItem>();
     }
 
+    //used by all add[MenuItem} methods to add to arraylist
     public void add(MenuItem item){
         items.add(item);
     }
+
 
     public void addDrink() {
 
@@ -46,7 +49,9 @@ public class Order {
 
     }
 
+
     public void addChipsNSalsa(){
+        //Firdavs's taco shop has one flavor of salsa
         ChipsNSalsa chips = new ChipsNSalsa("PICO");
 
         this.items.add(chips);
@@ -54,12 +59,15 @@ public class Order {
 
     public void addTaco(){
         Scanner scanner = new Scanner(System.in);
+
+        //create a new taco object using a parameterless constructors, setters and other methods are used to change fields
         Taco newTaco = new Taco();
 
+        //helper function to print menu
         tacoMenuPrint();
 
-        System.out.print("PICK WHAT TACO SHELL YOU WANT(1, 2, 3, 4): ");
-        int shellOption = Integer.parseInt(scanner.nextLine());
+
+        int shellOption = Main.readOption("PICK WHAT TACO SHELL YOU WANT(1, 2, 3, 4): ");
 
         switch(shellOption){
             case 1->{newTaco.setShell(ShellType.CORN);}
@@ -68,9 +76,10 @@ public class Order {
             case 4->{newTaco.setShell(ShellType.BOWL);}
         }
 
-        System.out.print("PICK WHAT SIZE YOU WANT YOUR MEAL(1, 2, 3): ");
-        int sizeOption = Integer.parseInt(scanner.nextLine());
+        int sizeOption = Main.readOption("PICK WHAT SIZE YOU WANT YOUR MEAL(1, 2, 3): ");
 
+        //each taco has a total price field, choosing a size will set the base price of this taco to the correct amount
+        //before any more toppings are added
         switch(sizeOption){
             case 1->{
                 newTaco.setMeal(MealType.SINGLE);
@@ -114,27 +123,17 @@ public class Order {
     public double calculateTotal(){
         double total = 0;
 
+        //use for each loop to go through all MenuItems in this order object
+        //the use of the interface MenuItem allows all classes that implement MenuItem to
+        // all have the calculatePrice() method but implemented differently
         for(MenuItem m: items){
-            if(m instanceof Drink drink){
-                total+= drink.calculatePrice();
-            }
-            if(m instanceof ChipsNSalsa chips){
-                total+= chips.calculatePrice();
-            }
-            if(m instanceof Taco taco){
-                total+= taco.calculatePrice();
-            }
-
-
+            total+=m.calculatePrice();
         }
-
-
-
 
         return total;
     }
 
-    public void displayOrder(){
+    public StringBuilder displayOrder(){
         StringBuilder orderDetails = new StringBuilder();
 
         orderDetails.append("""
@@ -146,7 +145,7 @@ public class Order {
             orderDetails.append('\n').append(m.displayDetails());
         }
 
-        System.out.println(orderDetails);
+        return orderDetails;
 
     }
 
