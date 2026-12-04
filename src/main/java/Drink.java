@@ -34,6 +34,10 @@ public class Drink implements MenuItem{
 
     @Override
     public StringBuilder displayDetails() {
-        return null;
+        StringBuilder drinkDetails = new StringBuilder();
+
+        drinkDetails.append("\n").append(flavor).append("\t\t\t").append(calculatePrice());
+
+        return drinkDetails;
     }
 }

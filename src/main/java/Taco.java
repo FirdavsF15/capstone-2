@@ -25,9 +25,6 @@ public class Taco implements MenuItem{
         this.toppings = toppings;
     }
 
-    public double getPrice() {
-        return price;
-    }
 
     public void addPrice(double cost) {
         this.price+= cost;
@@ -125,6 +122,7 @@ public class Taco implements MenuItem{
     public void addCheese(MealType mealType) {
         Scanner scanner = new Scanner(System.in);
 
+        System.out.println();
         System.out.println("Look at the menu, what cheeses do you want");
         boolean noMore = false;
 
@@ -183,7 +181,8 @@ public class Taco implements MenuItem{
     public void addRegularTopping(){
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("""
+        System.out.print("""
+                \n
                 Which regular toppings do you want big bro
                 """);
         boolean noMore = false;
@@ -280,7 +279,7 @@ public class Taco implements MenuItem{
 
         System.out.println("""
                 
-                Which sauces do you want""");
+                Which sides do you want""");
         boolean noMore = false;
         while(!noMore){
             System.out.print("""
@@ -310,24 +309,23 @@ public class Taco implements MenuItem{
 
     @Override
     public double calculatePrice() {
-        return 0;
+        return price;
     }
 
     @Override
     public StringBuilder displayDetails() {
             StringBuilder details = new StringBuilder();
 
-            details.append(this.getMeal().name());
-            details.append(this.getShell().name());
+            details.append('\n').append(this.getMeal().name()).append(" " + this.getShell().name() + " taco");
 
             for(Topping t: toppings){
                 if(t instanceof Regular){
                     Regular top = (Regular) t;
-                    details.append(top.getName().name());
+                    details.append("\n\t").append(top.getName().name());
                 }
                 if(t instanceof Meat){
                     Meat meat = (Meat) t;
-                    details.append(meat.getMeat().name());
+                    details.append("\n\t").append(meat.getMeat().name());
                 }
 
             }

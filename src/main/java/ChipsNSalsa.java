@@ -14,6 +14,11 @@ public class ChipsNSalsa implements MenuItem{
 
     @Override
     public StringBuilder displayDetails() {
-        return null;
+
+        StringBuilder chipsDetail = new StringBuilder();
+
+        chipsDetail.append('\n').append("Chips and Salsa\t\t\t$1.50");
+
+        return chipsDetail;
     }
 }
