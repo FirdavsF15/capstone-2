@@ -229,7 +229,7 @@ public class Taco implements MenuItem{
                     noMore=true;
                 }
                 default->{
-                    System.out.println("Pick a valid option using the correct numbe please.");
+                    System.out.println("Pick a valid option using the correct number please.");
                 }
 
             }

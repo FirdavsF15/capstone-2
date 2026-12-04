@@ -63,11 +63,10 @@ public class Main {
                 3) ADD CHIPS AND SALSA
                 4) CHECKOUT
                 0) CANCEL ORDER
-               \s
-                ENTER AN OPTION:\s
+                
                \s""");
 
-            int option = Integer.parseInt(scanner.nextLine());
+            int option = readOption("ENTER AN OPTION:");
 
             switch(option){
                 case 1 ->{
@@ -142,7 +141,6 @@ public class Main {
 
         //keep looping the while loop until we return a valid integer input back to break out of the while loop
         while(true){
-            //print msg prompting whatever we need to
             System.out.print(msg);
             String optionInput = scanner.nextLine();
 
