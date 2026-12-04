@@ -1,4 +1,6 @@
+import enums.MealType;
+
 public abstract interface Topping {
 
-    public double calculateExtraCost();
+    public double calculateExtraCost(MealType mealType);
 }

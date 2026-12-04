@@ -1,3 +1,4 @@
+import enums.MealType;
 import enums.RegularTopping;
 
 public class Regular implements Topping{
@@ -17,7 +18,7 @@ public class Regular implements Topping{
     }
 
     @Override
-    public double calculateExtraCost() {
+    public double calculateExtraCost(MealType mealType) {
         return 0;
     }
 }
