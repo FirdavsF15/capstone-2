@@ -72,7 +72,7 @@ public class Main {
 
             switch(option){
                 case 1 ->{
-                    System.out.println("Added taco");
+                    order.addTaco();
                     break;
                 }case 2 ->{
                     order.addDrink();
@@ -81,9 +81,11 @@ public class Main {
                     order.addChipsNSalsa();
                     break;
                 }case 4 ->{
+                    order.displayOrder();
                     System.out.printf(""" 
                             ORDER TOTAL IS: $%.2f
                             """, order.calculateTotal());
+                    orderExit = true;
                     break;
                 }case 0->{
                     orderExit = true;

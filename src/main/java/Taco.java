@@ -94,7 +94,7 @@ public class Taco implements MenuItem{
                 case 9->{
                     this.toppings.add(new Regular(RegularTopping.CORN));
                 }
-                case 10->{
+                case 0->{
                     noMore=true;
                 }
                 default->{
@@ -112,7 +112,10 @@ public class Taco implements MenuItem{
 
     @Override
     public StringBuilder displayDetails() {
-            StringBuilder details = null;
+            StringBuilder details = new StringBuilder();
+
+            details.append(this.getMeal().name());
+            details.append(this.getShell().name());
 
             for(Topping t: toppings){
                 if(t instanceof Regular){

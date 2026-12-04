@@ -77,6 +77,8 @@ public class Order {
             case 3->{newTaco.setMeal(MealType.BURRITO);}
         }
 
+        newTaco.addTopping();
+
 
 
 
@@ -101,6 +103,17 @@ public class Order {
 
 
         return total;
+    }
+
+    public void displayOrder(){
+        StringBuilder orderDetails = new StringBuilder();
+
+        for(MenuItem m:items){
+            orderDetails.append(m.displayDetails());
+        }
+
+        System.out.println(orderDetails);
+
     }
 
     private void tacoMenuPrint() {
