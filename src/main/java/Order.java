@@ -147,6 +147,8 @@ public class Order {
         this.items.add(newTaco);
     }
 
+
+
     //Trying to implement the bonus work
     public void addStreetTaco() {
         StreetTacos streetTacos = new StreetTacos();
@@ -163,6 +165,12 @@ public class Order {
         switch(streetTacoOption){
             case 1->{
                 System.out.println("Lets make changes");
+                streetTacos.addRegularTopping();
+                streetTacos.addMeat(streetTacos.getMeal());
+                streetTacos.addCheese(streetTacos.getMeal());
+                streetTacos.addSauce();
+                streetTacos.addSide();
+                this.items.add(streetTacos);
             }case 2->{
                 this.items.add(streetTacos);
             }
