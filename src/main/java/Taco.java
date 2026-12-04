@@ -233,6 +233,81 @@ public class Taco implements MenuItem{
         }
     }
 
+    public void addSauce(){
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("""
+                
+                Which sauces do you want""");
+        boolean noMore = false;
+        while(!noMore){
+            System.out.print("""
+                    Enter a number option from the menu(Enter 0 to stop adding): 
+                    """);
+
+            int sauceOption = Integer.parseInt(scanner.nextLine());
+
+            switch(sauceOption){
+                case 1->{
+                    this.toppings.add(new Sauce(SauceType.SALSA_VERDE));
+                }
+                case 2->{
+                    this.toppings.add(new Sauce(SauceType.SALSA_ROJA));
+                }
+                case 3->{
+                    this.toppings.add(new Sauce(SauceType.CHIPOTLE));
+                }
+                case 4->{
+                    this.toppings.add(new Sauce(SauceType.HABANERO));
+                }
+                case 5->{
+                    this.toppings.add(new Sauce(SauceType.EXTRA_HOT));
+                }
+                case 0->{
+                    noMore=true;
+                }
+                default->{
+                    System.out.println("Pick a valid option using the correct number dummy");
+                }
+
+            }
+        }
+
+    }
+
+    public void addSide(){
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("""
+                
+                Which sauces do you want""");
+        boolean noMore = false;
+        while(!noMore){
+            System.out.print("""
+                    Enter a number option from the menu(Enter 0 to stop adding): 
+                    """);
+
+            int sideOption = Integer.parseInt(scanner.nextLine());
+
+            switch(sideOption){
+                case 1->{
+                    this.toppings.add(new Side(SideType.LIME_WEDGES));
+                }
+                case 2->{
+                    this.toppings.add(new Side(SideType.CREMA));
+                }
+                case 0->{
+                    noMore=true;
+                }
+                default->{
+                    System.out.println("Pick a valid option using the correct number dummy");
+                }
+
+            }
+        }
+
+    }
+
     @Override
     public double calculatePrice() {
         return 0;

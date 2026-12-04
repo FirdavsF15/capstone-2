@@ -81,7 +81,9 @@ public class Main {
                 }case 4 ->{
                     order.displayOrder();
                     System.out.printf(""" 
+                            
                             ORDER TOTAL IS: $%.2f
+                            
                             """, order.calculateTotal());
                     orderExit = true;
                     break;
