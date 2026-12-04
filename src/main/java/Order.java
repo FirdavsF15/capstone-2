@@ -75,8 +75,77 @@ public class Order {
             case 4->{newTaco.setShell(ShellType.BOWL);}
         }
 
+        System.out.println("""
+                WHAT TACO SIZE DO YOU WANT
+                
+                1)SINGLE
+                2)3-TACO
+                3)BURRITO
+                
+                
+                """);
+
+        System.out.println("""
+                Which meat do you want
+                
+                1)Carne Asada
+                2)Al pastor
+                3)Carnitas
+                4)Pollo
+                5)Chorizo
+                6)Pescado
+                
+                """);
+
+        System.out.println("""
+                Which cheese do you want
+                
+                1)Queso Fresco
+                2)Oaxaca
+                3)Cotija
+                4)Cheddar
+                """);
+
+        System.out.println("""
+                    Which regular topping do you want big bro
+                    
+                    1)Lettuce
+                    2)Cilantro
+                    3)Onions
+                    4)Tomatoes
+                    5)Jalapenos
+                    6)Radishes
+                    7)Pico de gallo
+                    8)Guacamole
+                    9)Corn
+                """);
+
+        System.out.println("""
+                What sauces do you want on your taco(s)
+                
+                1)Salsa Verde
+                2)Salsa Roja
+                3)Chipotle
+                4)Habanero
+                5)Extra Hot
+                
+                
+                """);
+
+        System.out.println("""
+                Any sides?
+                
+                1)Lime Wedges
+                2)Crema
+                """);
 
 
+
+
+
+
+
+        this.items.add(newTaco);
     }
 
     public double calculateTotal(){
