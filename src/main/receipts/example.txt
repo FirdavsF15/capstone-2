@@ -1,0 +1,13 @@
+________________________
+|        ORDER         |
+________________________
+
+|	SINGLE CORN taco
+|		CARNE_ASADA			+$1.0
+|		QUESO_FRESCO			+$0.75
+|		LETTUCE
+|		CILANTRO
+|		ONIONS
+|		SALSA_VERDE
+|		SALSA_VERDE
+|		LIME_WEDGES

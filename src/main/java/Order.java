@@ -14,6 +14,10 @@ public class Order {
         this.items = new ArrayList<MenuItem>();
     }
 
+    public ArrayList<MenuItem> getItems() {
+        return items;
+    }
+
     //used by all add[MenuItem} methods to add to arraylist
     public void add(MenuItem item){
         items.add(item);

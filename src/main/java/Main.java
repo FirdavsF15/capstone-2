@@ -82,6 +82,10 @@ public class Main {
                     order.addChipsNSalsa();
                     break;
                 }case 4 ->{
+                    if(order.getItems().isEmpty()){
+                        System.out.println("Add at least a drink or chips to your tacoless order. Don't waste my time or resources!");
+                        break;
+                    }
                     checkoutScreen(order);
                     orderExit = true;
                     break;
