@@ -54,23 +54,14 @@ public class Taco implements MenuItem{
     public void addTopping(){
         Scanner scanner = new Scanner(System.in);
 
+        System.out.println("""
+                Which regular toppings do you want big bro
+                    Enter 0 to stop adding
+                """);
         boolean noMore = false;
         while(!noMore){
             System.out.print("""
-                    Which regular topping do you want big bro
-                    
-                    1)Lettuce
-                    2)Cilantro
-                    3)Onions
-                    4)Tomatoes
-                    5)Jalapenos
-                    6)Radishes
-                    7)Pico de gallo
-                    8)Guacamole
-                    9)Corn
-                    0) NO MORE ITS TOO MUCH!
-                    
-                    Choose one: 
+                    Choose one from the menu: 
                     """);
 
             int regToppingOption = Integer.parseInt(scanner.nextLine());

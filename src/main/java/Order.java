@@ -1,4 +1,5 @@
 import enums.DrinkSize;
+import enums.MealType;
 import enums.ShellType;
 
 import java.util.ArrayList;
@@ -55,17 +56,9 @@ public class Order {
         Scanner scanner = new Scanner(System.in);
         Taco newTaco = new Taco();
 
-        System.out.println("LETS MAKE A TACO");
-        System.out.print("""
-                WHAT TACO SHELL DO YOU WANT
-                1)CORN
-                2)FLOUR
-                3)HARD SHELL
-                4)BOWL
-                
-                ENTER AN OPTION: 
-                """);
+        tacoMenuPrint();
 
+        System.out.print("PICK WHAT TACO SHELL YOU WANT(1, 2, 3, 4): ");
         int shellOption = Integer.parseInt(scanner.nextLine());
 
         switch(shellOption){
@@ -75,78 +68,22 @@ public class Order {
             case 4->{newTaco.setShell(ShellType.BOWL);}
         }
 
-        System.out.println("""
-                WHAT TACO SIZE DO YOU WANT
-                
-                1)SINGLE
-                2)3-TACO
-                3)BURRITO
-                
-                
-                """);
+        System.out.print("PICK WHAT SIZE YOU WANT YOUR MEAL(1, 2, 3): ");
+        int sizeOption = Integer.parseInt(scanner.nextLine());
 
-        System.out.println("""
-                Which meat do you want
-                
-                1)Carne Asada
-                2)Al pastor
-                3)Carnitas
-                4)Pollo
-                5)Chorizo
-                6)Pescado
-                
-                """);
-
-        System.out.println("""
-                Which cheese do you want
-                
-                1)Queso Fresco
-                2)Oaxaca
-                3)Cotija
-                4)Cheddar
-                """);
-
-        System.out.println("""
-                    Which regular topping do you want big bro
-                    
-                    1)Lettuce
-                    2)Cilantro
-                    3)Onions
-                    4)Tomatoes
-                    5)Jalapenos
-                    6)Radishes
-                    7)Pico de gallo
-                    8)Guacamole
-                    9)Corn
-                """);
-
-        System.out.println("""
-                What sauces do you want on your taco(s)
-                
-                1)Salsa Verde
-                2)Salsa Roja
-                3)Chipotle
-                4)Habanero
-                5)Extra Hot
-                
-                
-                """);
-
-        System.out.println("""
-                Any sides?
-                
-                1)Lime Wedges
-                2)Crema
-                """);
-
-
-
+        switch(sizeOption){
+            case 1->{newTaco.setMeal(MealType.SINGLE);}
+            case 2->{newTaco.setMeal(MealType.THREE_TACO);}
+            case 3->{newTaco.setMeal(MealType.BURRITO);}
+        }
 
 
 
 
         this.items.add(newTaco);
     }
+
+
 
     public double calculateTotal(){
         double total = 0;
@@ -164,5 +101,46 @@ public class Order {
 
 
         return total;
+    }
+
+    private void tacoMenuPrint() {
+        System.out.println("""
+        ============================================================
+                           BUILD YOUR TACO
+        ============================================================
+
+        TACO SHELL                         TACO SIZE
+        1) Corn                            1) Single
+        2) Flour                           2) 3-Taco
+        3) Hard Shell                      3) Burrito
+        4) Bowl
+
+        MEAT                               CHEESE
+        1) Carne Asada                     1) Queso Fresco
+        2) Al Pastor                       2) Oaxaca
+        3) Carnitas                        3) Cotija
+        4) Pollo                           4) Cheddar
+        5) Chorizo
+        6) Pescado
+
+        REGULAR TOPPINGS                   SAUCES
+        1) Lettuce                         1) Salsa Verde
+        2) Cilantro                        2) Salsa Roja
+        3) Onions                          3) Chipotle
+        4) Tomatoes                        4) Habanero
+        5) Jalapenos                       5) Extra Hot
+        6) Radishes
+        7) Pico de Gallo
+        8) Guacamole
+        9) Corn
+
+        SIDES
+        1) Lime Wedges
+        2) Crema
+
+        ============================================================
+                      CUSTOMIZE YOUR TACO!
+        ============================================================
+        """);
     }
 }
