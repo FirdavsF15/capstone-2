@@ -32,8 +32,8 @@ public class Taco implements MenuItem{
         return price;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
+    public void addPrice(double price) {
+        this.price+= price;
     }
 
     public MealType getMeal() {
@@ -52,7 +52,7 @@ public class Taco implements MenuItem{
         this.shell = shell;
     }
 
-    public void addMeat(){
+    public void addMeat(MealType mealType){
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("Look at the menu, what meats do you want");
@@ -70,6 +70,7 @@ public class Taco implements MenuItem{
                     String extra = scanner.nextLine();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
+                    this.addPrice(newMeat.calculateExtraCost(mealType));
                 }
                 case 2 -> {
                     Meat newMeat = new Meat(MeatType.AL_PASTOR);
@@ -77,6 +78,7 @@ public class Taco implements MenuItem{
                     String extra = scanner.nextLine();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
+                    this.addPrice(newMeat.calculateExtraCost(mealType));
                 }
                 case 3 -> {
                     Meat newMeat = new Meat(MeatType.CARNITAS);
@@ -84,6 +86,7 @@ public class Taco implements MenuItem{
                     String extra = scanner.nextLine();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
+                    this.addPrice(newMeat.calculateExtraCost(mealType));
                 }
                 case 4 -> {
                     Meat newMeat = new Meat(MeatType.POLLO);
@@ -91,6 +94,7 @@ public class Taco implements MenuItem{
                     String extra = scanner.nextLine();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
+                    this.addPrice(newMeat.calculateExtraCost(mealType));
                 }
                 case 5 -> {
                     Meat newMeat = new Meat(MeatType.CHORIZO);
@@ -98,6 +102,7 @@ public class Taco implements MenuItem{
                     String extra = scanner.nextLine();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
+                    this.addPrice(newMeat.calculateExtraCost(mealType));
                 }
                 case 6 -> {
                     Meat newMeat = new Meat(MeatType.PESCADO);
@@ -105,6 +110,7 @@ public class Taco implements MenuItem{
                     String extra = scanner.nextLine();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
+                    this.addPrice(newMeat.calculateExtraCost(mealType));
                 }
                 case 0->{
                     noMore = true;
@@ -112,9 +118,6 @@ public class Taco implements MenuItem{
                 default->{
                     System.out.println("Enter a valid option pleaaaseeee");
                 }
-
-
-
 
             }
         }

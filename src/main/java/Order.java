@@ -72,13 +72,22 @@ public class Order {
         int sizeOption = Integer.parseInt(scanner.nextLine());
 
         switch(sizeOption){
-            case 1->{newTaco.setMeal(MealType.SINGLE);}
-            case 2->{newTaco.setMeal(MealType.THREE_TACO);}
-            case 3->{newTaco.setMeal(MealType.BURRITO);}
+            case 1->{
+                newTaco.setMeal(MealType.SINGLE);
+                newTaco.addPrice(3.50);
+            }
+            case 2->{
+                newTaco.setMeal(MealType.THREE_TACO);
+                newTaco.addPrice(5.00);
+            }
+            case 3->{
+                newTaco.setMeal(MealType.BURRITO);
+                newTaco.addPrice(8.50);
+            }
         }
 
         newTaco.addRegularTopping();
-        newTaco.addMeat();
+        newTaco.addMeat(newTaco.getMeal());
 
 
 
@@ -97,6 +106,9 @@ public class Order {
             }
             if(m instanceof ChipsNSalsa chips){
                 total+= chips.calculatePrice();
+            }
+            if(m instanceof Taco taco){
+
             }
 
 
