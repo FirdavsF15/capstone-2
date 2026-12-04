@@ -89,29 +89,35 @@ public class Main {
         }
     }
 
-    public static boolean checkoutScreen(Order order){
+    public static void checkoutScreen(Order order){
         System.out.println(order.displayOrder());
 
-            int checkoutOption = readOption("""
+        System.out.println("""
                 \nDo you want to:
                 1) Confirm order
                 2) Cancel order
-                
-                Enter an option:""");
-            switch (checkoutOption) {
-                case 1 -> {
-                    createReceipt(order);
-                    return false;
-                }
-                case 2 -> {
-                    return true;
-                }
-                default->{
-                    System.out.print("INVALID INPUT! Enter a valid option:");
+                """);
+
+            boolean isValid = false;
+            while(!isValid){
+
+                int checkoutOption = readOption("Enter an option: ");
+
+                switch (checkoutOption) {
+                    case 1 -> {
+                        createReceipt(order);
+                        isValid = true;
+                    }
+                    case 2 -> {
+                        System.out.println("ORDER CANCELLED");
+                        isValid = true;
+                    }
+                    default->{
+                        System.out.println("INVALID INPUT! Enter a valid number");
+                    }
                 }
             }
 
-        return false;
     }
 
     public static void createReceipt(Order order){

@@ -338,6 +338,8 @@ public class Taco implements MenuItem{
 
     public void addSauce(){
 
+        boolean[] sauces = {false, false, false, false, false};
+
 
         System.out.println("""
                 
@@ -348,20 +350,45 @@ public class Taco implements MenuItem{
             int sauceOption = Main.readOption("Enter a number option from the menu(Enter 0 to stop adding):");
 
             switch(sauceOption){
-                case 1->{
-                    this.toppings.add(new Sauce(SauceType.SALSA_VERDE));
+                case 1 -> {
+                    if (!sauces[0]) {
+                        this.toppings.add(new Sauce(SauceType.SALSA_VERDE));
+                        sauces[0] = true;
+                    } else {
+                        System.out.println("You already have that sauce silly!");
+                    }
                 }
-                case 2->{
-                    this.toppings.add(new Sauce(SauceType.SALSA_ROJA));
+                case 2 -> {
+                    if (!sauces[1]) {
+                        this.toppings.add(new Sauce(SauceType.SALSA_ROJA));
+                        sauces[1] = true;
+                    } else {
+                        System.out.println("You already have that sauce silly!");
+                    }
                 }
-                case 3->{
-                    this.toppings.add(new Sauce(SauceType.CHIPOTLE));
+                case 3 -> {
+                    if (!sauces[2]) {
+                        this.toppings.add(new Sauce(SauceType.CHIPOTLE));
+                        sauces[2] = true;
+                    } else {
+                        System.out.println("You already have that sauce silly!");
+                    }
                 }
-                case 4->{
-                    this.toppings.add(new Sauce(SauceType.HABANERO));
+                case 4 -> {
+                    if (!sauces[3]) {
+                        this.toppings.add(new Sauce(SauceType.HABANERO));
+                        sauces[3] = true;
+                    } else {
+                        System.out.println("You already have that sauce silly!");
+                    }
                 }
-                case 5->{
-                    this.toppings.add(new Sauce(SauceType.EXTRA_HOT));
+                case 5 -> {
+                    if (!sauces[4]) {
+                        this.toppings.add(new Sauce(SauceType.EXTRA_HOT));
+                        sauces[4] = true;
+                    } else {
+                        System.out.println("You already have that sauce silly!");
+                    }
                 }
                 case 0->{
                     noMore=true;
@@ -377,6 +404,8 @@ public class Taco implements MenuItem{
 
     public void addSide(){
 
+        boolean[] side = {false, false};
+
         System.out.println("""
                 
                 Which sides do you want""");
@@ -387,10 +416,22 @@ public class Taco implements MenuItem{
 
             switch(sideOption){
                 case 1->{
-                    this.toppings.add(new Side(SideType.LIME_WEDGES));
+                    if(!side[0]){
+                        this.toppings.add(new Side(SideType.LIME_WEDGES));
+                        side[0] = true;
+                    }else{
+                        System.out.println("You already have that side silly!");
+                    }
+
                 }
                 case 2->{
-                    this.toppings.add(new Side(SideType.CREMA));
+                    if(!side[1]){
+                        this.toppings.add(new Side(SideType.CREMA));
+                        side[1] = true;
+                    }else{
+                        System.out.println("You already have that side silly!");
+                    }
+
                 }
                 case 0->{
                     noMore=true;
