@@ -108,7 +108,7 @@ public class Order {
                 total+= chips.calculatePrice();
             }
             if(m instanceof Taco taco){
-
+                total+= taco.getPrice();
             }
 
 

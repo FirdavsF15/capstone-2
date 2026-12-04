@@ -29,7 +29,7 @@ public class Meat implements Topping{
 
     @Override
     public double calculateExtraCost(MealType mealType) {
-        double cost;
+        double cost=0;
         switch(mealType){
             case SINGLE ->{
                 cost = 1.00;
@@ -50,6 +50,6 @@ public class Meat implements Topping{
                 }
             }
         }
-        return 0;
+        return cost;
     }
 }

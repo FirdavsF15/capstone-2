@@ -32,8 +32,8 @@ public class Taco implements MenuItem{
         return price;
     }
 
-    public void addPrice(double price) {
-        this.price+= price;
+    public void addPrice(double cost) {
+        this.price+= cost;
     }
 
     public MealType getMeal() {
@@ -42,6 +42,7 @@ public class Taco implements MenuItem{
 
     public void setMeal(MealType meal) {
         this.meal = meal;
+
     }
 
     public ShellType getShell() {
@@ -50,6 +51,7 @@ public class Taco implements MenuItem{
 
     public void setShell(ShellType shell) {
         this.shell = shell;
+
     }
 
     public void addMeat(MealType mealType){
