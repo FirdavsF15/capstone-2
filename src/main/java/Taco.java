@@ -57,7 +57,6 @@ public class Taco implements MenuItem{
     }
 
     public void addMeat(MealType mealType){
-        Scanner scanner = new Scanner(System.in);
 
         System.out.println("Look at the menu, what meats do you want");
         boolean noMore = false;
@@ -73,7 +72,7 @@ public class Taco implements MenuItem{
                     Meat newMeat = new Meat(MeatType.CARNE_ASADA);
                     //ask if they want extra of that meat
                     System.out.println("Do you want extra Carne Asada? Enter (Y/N)");
-                    String extra = scanner.nextLine().toUpperCase();
+                    String extra = Main.scanner.nextLine().toUpperCase();
                     //if they want extra, use a setter
                     newMeat.setExtra(extra.equals("Y"));
                     //now we can add this meat to the toppings list and update the price since it is a premium topping
@@ -83,7 +82,7 @@ public class Taco implements MenuItem{
                 case 2 -> {
                     Meat newMeat = new Meat(MeatType.AL_PASTOR);
                     System.out.println("Do you want extra Al Pastor? Enter (Y/N)");
-                    String extra = scanner.nextLine().toUpperCase();
+                    String extra = Main.scanner.nextLine().toUpperCase();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
@@ -91,7 +90,7 @@ public class Taco implements MenuItem{
                 case 3 -> {
                     Meat newMeat = new Meat(MeatType.CARNITAS);
                     System.out.println("Do you want extra Carnitas? Enter (Y/N)");
-                    String extra = scanner.nextLine().toUpperCase();
+                    String extra = Main.scanner.nextLine().toUpperCase();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
@@ -99,7 +98,7 @@ public class Taco implements MenuItem{
                 case 4 -> {
                     Meat newMeat = new Meat(MeatType.POLLO);
                     System.out.println("Do you want extra Pollo? Enter (Y/N)");
-                    String extra = scanner.nextLine().toUpperCase();
+                    String extra = Main.scanner.nextLine().toUpperCase();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
@@ -107,7 +106,7 @@ public class Taco implements MenuItem{
                 case 5 -> {
                     Meat newMeat = new Meat(MeatType.CHORIZO);
                     System.out.println("Do you want extra Chorizo? Enter (Y/N)");
-                    String extra = scanner.nextLine().toUpperCase();
+                    String extra = Main.scanner.nextLine().toUpperCase();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
@@ -115,7 +114,7 @@ public class Taco implements MenuItem{
                 case 6 -> {
                     Meat newMeat = new Meat(MeatType.PESCADO);
                     System.out.println("Do you want extra Pescado? Enter (Y/N)");
-                    String extra = scanner.nextLine().toUpperCase();
+                    String extra = Main.scanner.nextLine().toUpperCase();
                     newMeat.setExtra(extra.equals("Y"));
                     this.toppings.add(newMeat);
                     this.addPrice(newMeat.calculateExtraCost(mealType));
@@ -133,7 +132,6 @@ public class Taco implements MenuItem{
 
     //follows the exact same concept as addMeat but for cheese
     public void addCheese(MealType mealType) {
-        Scanner scanner = new Scanner(System.in);
 
         System.out.println();
         System.out.println("Look at the menu, what cheeses would you like");
@@ -148,7 +146,7 @@ public class Taco implements MenuItem{
                 case 1 -> {
                     Cheese newCheese = new Cheese(CheeseType.QUESO_FRESCO);
                     System.out.println("Do you want extra Queso Fresco? Enter (Y/N)");
-                    String extra = scanner.nextLine().toUpperCase();
+                    String extra = Main.scanner.nextLine().toUpperCase();
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
@@ -157,7 +155,7 @@ public class Taco implements MenuItem{
                 case 2 -> {
                     Cheese newCheese = new Cheese(CheeseType.OAXACA);
                     System.out.println("Do you want extra Oaxaca? Enter (Y/N)");
-                    String extra = scanner.nextLine().toUpperCase();
+                    String extra = Main.scanner.nextLine().toUpperCase();
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
@@ -166,7 +164,7 @@ public class Taco implements MenuItem{
                 case 3 -> {
                     Cheese newCheese = new Cheese(CheeseType.COTIJA);
                     System.out.println("Do you want extra Cotija? Enter (Y/N)");
-                    String extra = scanner.nextLine().toUpperCase();
+                    String extra = Main.scanner.nextLine().toUpperCase();
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
@@ -175,7 +173,7 @@ public class Taco implements MenuItem{
                 case 4 -> {
                     Cheese newCheese = new Cheese(CheeseType.CHEDDAR);
                     System.out.println("Do you want extra Cheddar? Enter (Y/N)");
-                    String extra = scanner.nextLine().toUpperCase();
+                    String extra = Main.scanner.nextLine().toUpperCase();
                     newCheese.setExtra(extra.equals("Y"));
                     this.toppings.add(newCheese);
                     this.addPrice(newCheese.calculateExtraCost(mealType));
@@ -243,7 +241,6 @@ public class Taco implements MenuItem{
     }
 
     public void addSauce(){
-        Scanner scanner = new Scanner(System.in);
 
         System.out.println("""
                 
@@ -282,7 +279,6 @@ public class Taco implements MenuItem{
     }
 
     public void addSide(){
-        Scanner scanner = new Scanner(System.in);
 
         System.out.println("""
                 

@@ -139,15 +139,21 @@ public class Main {
         }
     }
 
+
+    //helper method made due to recommendation from ninjava
     public static int readOption(String msg){
 
+        //keep looping the while loop until we return a valid integer input back to break out of the while loop
         while(true){
+            //print msg prompting whatever we need to
             System.out.print(msg);
             String optionInput = scanner.nextLine();
 
             try {
+                //try to store as an int and return
                 int optionAsInt = Integer.parseInt(optionInput);
                 return optionAsInt;
+                //if it is not possible we catch the exception and the while loop continues and asks for another input
             }catch(NumberFormatException e){
                 System.out.println("That wasnt a valid option! Input a number!");
             }
