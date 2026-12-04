@@ -9,22 +9,29 @@ public class Taco implements MenuItem{
     private double price;
     private MealType meal;
     private ShellType shell;
+    private boolean salsa;
+    private boolean queso;
 
     public Taco() {
         this.toppings = new ArrayList<>();
         this.price = 0.00;
         this.meal = null;
         this.shell = null;
-    }
-
-    public ArrayList<Topping> getToppings() {
-        return toppings;
+        this.salsa = false;
+        this.queso = false;
     }
 
     public void setToppings(ArrayList<Topping> toppings) {
         this.toppings = toppings;
     }
 
+    public void setSalsa(boolean salsa) {
+        this.salsa = salsa;
+    }
+
+    public void setQueso(boolean queso) {
+        this.queso = queso;
+    }
 
     public void addPrice(double cost) {
         this.price+= cost;
@@ -347,7 +354,6 @@ public class Taco implements MenuItem{
 
 
             }
-
 
             return details;
 

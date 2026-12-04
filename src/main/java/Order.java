@@ -97,7 +97,13 @@ public class Order {
 
         newTaco.addSide();
 
+        System.out.print("Do you want your taco/burrito covered in salsa? (y/n) : ");
+        String salsaChoice = scanner.nextLine().toLowerCase();
+        newTaco.setSalsa(salsaChoice.equals("y"));
 
+        System.out.print("Do you want your taco/burrito covered in queso? (y/n) : ");
+        String quesoChoice = scanner.nextLine().toLowerCase();
+        newTaco.setQueso(quesoChoice.equals("y"));
 
 
         this.items.add(newTaco);
