@@ -35,6 +35,10 @@ public class Taco implements MenuItem{
         this.toppings = toppings;
     }
 
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
     public ArrayList<Topping> getToppings() {
         return toppings;
     }
@@ -73,6 +77,7 @@ public class Taco implements MenuItem{
     public void addMeat(MealType mealType){
 
         boolean[] meats = {false,false,false,false,false,false};
+
         System.out.println("Look at the menu, what meats do you want");
         boolean noMore = false;
 

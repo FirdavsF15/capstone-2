@@ -62,6 +62,7 @@ public class Main {
                 2) ADD DRINK
                 3) ADD CHIPS AND SALSA
                 4) CHECKOUT
+                5) ADD SIGNATURE STREET TACOS
                 0) CANCEL ORDER
                 
                \s""");
@@ -82,7 +83,10 @@ public class Main {
                     }
                     checkoutScreen(order);
                     orderExit = true;
-                }case 0->{
+                }case 5 ->{
+                    order.addStreetTaco();
+                }
+                case 0->{
                     orderExit = true;
                 }
             }
@@ -151,7 +155,7 @@ public class Main {
                 return optionAsInt;
                 //if it is not possible we catch the exception and the while loop continues and asks for another input
             }catch(NumberFormatException e){
-                System.out.println("That wasnt a valid option! Input a number!");
+                System.out.println("That wasn't a valid option! Input a integer!");
             }
 
         }

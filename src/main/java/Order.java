@@ -147,6 +147,29 @@ public class Order {
         this.items.add(newTaco);
     }
 
+    //Trying to implement the bonus work
+    public void addStreetTaco() {
+        StreetTacos streetTacos = new StreetTacos();
+        System.out.println();
+        System.out.println("ADDING STREET TACO");
+        System.out.print("""
+                Do you want to make changes to it?
+                1) yes
+                2) no
+                """);
+
+        int streetTacoOption = Main.readOption("Enter an option: ");
+
+        switch(streetTacoOption){
+            case 1->{
+                System.out.println("Lets make changes");
+            }case 2->{
+                this.items.add(streetTacos);
+            }
+
+        }
+    }
+
 
 
     public double calculateTotal(){
@@ -180,6 +203,7 @@ public class Order {
         return orderDetails;
 
     }
+
 
 
 
@@ -223,4 +247,5 @@ public class Order {
         ============================================================
         """);
     }
+
 }
