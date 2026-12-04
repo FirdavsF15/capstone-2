@@ -12,10 +12,42 @@ public class Taco implements MenuItem{
     private MealType meal;
     private ShellType shell;
 
-    public Taco(ArrayList<Topping> toppings, double price, MealType meal, ShellType shell) {
+    public Taco() {
         this.toppings = new ArrayList<>();
+        this.price = 0.00;
+        this.meal = null;
+        this.shell = null;
+    }
+
+    public ArrayList<Topping> getToppings() {
+        return toppings;
+    }
+
+    public void setToppings(ArrayList<Topping> toppings) {
+        this.toppings = toppings;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
         this.price = price;
+    }
+
+    public MealType getMeal() {
+        return meal;
+    }
+
+    public void setMeal(MealType meal) {
         this.meal = meal;
+    }
+
+    public ShellType getShell() {
+        return shell;
+    }
+
+    public void setShell(ShellType shell) {
         this.shell = shell;
     }
 

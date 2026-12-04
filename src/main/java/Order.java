@@ -1,4 +1,5 @@
 import enums.DrinkSize;
+import enums.ShellType;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -48,6 +49,34 @@ public class Order {
         ChipsNSalsa chips = new ChipsNSalsa("PICO");
 
         this.items.add(chips);
+    }
+
+    public void addTaco(){
+        Scanner scanner = new Scanner(System.in);
+        Taco newTaco = new Taco();
+
+        System.out.println("LETS MAKE A TACO");
+        System.out.print("""
+                WHAT TACO SHELL DO YOU WANT
+                1)CORN
+                2)FLOUR
+                3)HARD SHELL
+                4)BOWL
+                
+                ENTER AN OPTION: 
+                """);
+
+        int shellOption = Integer.parseInt(scanner.nextLine());
+
+        switch(shellOption){
+            case 1->{newTaco.setShell(ShellType.CORN);}
+            case 2->{newTaco.setShell(ShellType.FLOUR);}
+            case 3->{newTaco.setShell(ShellType.HARD_SHELL);}
+            case 4->{newTaco.setShell(ShellType.BOWL);}
+        }
+
+
+
     }
 
     public double calculateTotal(){
