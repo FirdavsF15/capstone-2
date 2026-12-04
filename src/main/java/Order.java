@@ -131,8 +131,13 @@ public class Order {
     public void displayOrder(){
         StringBuilder orderDetails = new StringBuilder();
 
+        orderDetails.append("""
+                ________________________
+                |        ORDER         |
+                ________________________""");
+
         for(MenuItem m:items){
-            orderDetails.append(m.displayDetails());
+            orderDetails.append('\n').append(m.displayDetails());
         }
 
         System.out.println(orderDetails);

@@ -316,17 +316,35 @@ public class Taco implements MenuItem{
     public StringBuilder displayDetails() {
             StringBuilder details = new StringBuilder();
 
-            details.append('\n').append(this.getMeal().name()).append(" " + this.getShell().name() + " taco");
+            details.append("\n|\t").append(this.getMeal().name()).append(" " + this.getShell().name() + " taco");
 
             for(Topping t: toppings){
-                if(t instanceof Regular){
-                    Regular top = (Regular) t;
-                    details.append("\n\t").append(top.getName().name());
-                }
                 if(t instanceof Meat){
                     Meat meat = (Meat) t;
-                    details.append("\n\t").append(meat.getMeat().name());
+                    details.append("\n|\t\t").append(meat.getMeat().name()).append("\t\t\t+$").append(meat.calculateExtraCost(this.meal));
                 }
+                if(t instanceof Cheese){
+                    Cheese cheese = (Cheese) t;
+                    details.append("\n|\t\t").append(cheese.getCheeseType().name()).append("\t\t\t+$").append(cheese.calculateExtraCost(this.meal));
+
+                }
+
+                if(t instanceof Regular){
+                    Regular top = (Regular) t;
+                    details.append("\n|\t\t").append(top.getName().name());
+                }
+
+                if(t instanceof Sauce){
+                    Sauce sauce = (Sauce) t;
+                    details.append("\n|\t\t").append(sauce.getSauceType().name());
+                }
+
+                if(t instanceof Side){
+                    Side side = (Side) t;
+                    details.append("\n|\t\t").append(side.getSideType().name());
+                }
+
+
 
             }
 
