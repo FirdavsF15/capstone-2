@@ -86,10 +86,12 @@ public class Order {
             }
         }
 
+        //CALLS HELPER FUNCTIONS TO ADD ALL DIFFERENT TOPPINGS FOR THE TACO
         newTaco.addRegularTopping();
+
         newTaco.addMeat(newTaco.getMeal());
 
-
+        newTaco.addCheese(newTaco.getMeal());
 
 
         this.items.add(newTaco);

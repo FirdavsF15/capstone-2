@@ -36,18 +36,21 @@ public class Meat implements Topping{
                 if(this.extra){
                     cost+=.50;
                 }
+                break;
             }
             case THREE_TACO -> {
                 cost = 2.00;
                 if(this.extra){
                     cost+=1.00;
                 }
+                break;
             }
             case BURRITO ->{
                 cost = 3.00;
                 if(this.extra){
                     cost+=1.50;
                 }
+                break;
             }
         }
         return cost;

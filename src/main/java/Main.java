@@ -25,14 +25,12 @@ public class Main {
                 1) NEW ORDER
                 0) EXIT APP
                 
-                ENTER AN OPTION: 
-                """);
+                ENTER AN OPTION:""");
 
             int option = Integer.parseInt(scanner.nextLine());
 
             switch(option){
                 case 1 ->{
-                    System.out.println("Added option");
                     createOrder();
                     break;
                 }

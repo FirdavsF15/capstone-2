@@ -1,7 +1,4 @@
-import enums.MealType;
-import enums.MeatType;
-import enums.RegularTopping;
-import enums.ShellType;
+import enums.*;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -124,6 +121,65 @@ public class Taco implements MenuItem{
             }
         }
     }
+
+    public void addCheese(MealType mealType) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Look at the menu, what cheeses do you want");
+        boolean noMore = false;
+
+        while (!noMore) {
+            System.out.println("Enter number option for cheese (or 0 to stop adding): ");
+            int cheeseOption = Integer.parseInt(scanner.nextLine());
+
+            switch (cheeseOption) {
+
+                case 1 -> {
+                    Cheese newCheese = new Cheese(CheeseType.QUESO_FRESCO);
+                    System.out.println("Do you want extra Queso Fresco? Enter (Y/N)");
+                    String extra = scanner.nextLine();
+                    newCheese.setExtra(extra.equals("Y"));
+                    this.toppings.add(newCheese);
+                    this.addPrice(newCheese.calculateExtraCost(mealType));
+                    break;
+                }
+                case 2 -> {
+                    Cheese newCheese = new Cheese(CheeseType.OAXACA);
+                    System.out.println("Do you want extra Oaxaca? Enter (Y/N)");
+                    String extra = scanner.nextLine();
+                    newCheese.setExtra(extra.equals("Y"));
+                    this.toppings.add(newCheese);
+                    this.addPrice(newCheese.calculateExtraCost(mealType));
+                    break;
+                }
+                case 3 -> {
+                    Cheese newCheese = new Cheese(CheeseType.COTIJA);
+                    System.out.println("Do you want extra Cotija? Enter (Y/N)");
+                    String extra = scanner.nextLine();
+                    newCheese.setExtra(extra.equals("Y"));
+                    this.toppings.add(newCheese);
+                    this.addPrice(newCheese.calculateExtraCost(mealType));
+                    break;
+                }
+                case 4 -> {
+                    Cheese newCheese = new Cheese(CheeseType.CHEDDAR);
+                    System.out.println("Do you want extra Cheddar? Enter (Y/N)");
+                    String extra = scanner.nextLine();
+                    newCheese.setExtra(extra.equals("Y"));
+                    this.toppings.add(newCheese);
+                    this.addPrice(newCheese.calculateExtraCost(mealType));
+                    break;
+                }
+                case 0 -> {
+                    noMore = true;
+                }
+                default -> {
+                    System.out.println("Enter a valid option pleaaaseeee");
+                }
+            }
+        }
+    }
+
     public void addRegularTopping(){
         Scanner scanner = new Scanner(System.in);
 
